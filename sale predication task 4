@@ -1,0 +1,21 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv("/content/advertising.csv")
+df.head(9)
+
+df.shape
+
+sns.pairplot(df, x_vars=['TV','Radio','Newspaper','Sales'],y_vars='Sales',kind='scatter')
+plt.show()
+df['TV'].plot.hist(bins=10)
+
+df['Radio'].hist()
+
+sns.pairplot(df,x_vars=['TV','Radio','Newspaper'],y_vars='Sales',kind='scatter')
+sns.heatmap(df.corr(),annot=True,cmap='coolwarm')
+X=df.drop(columns='Sales')
+
+Y=df['Sales']
